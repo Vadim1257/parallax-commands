@@ -20,7 +20,7 @@ header .wrap{position:relative;padding:34px 0 42px}
 .wordmark{width:240px;height:auto;filter:drop-shadow(0 0 10px #a20dff80)}
 .brand span{font:700 12px Arial;letter-spacing:2px;color:#dac2fe;border-left:1px solid #8657af;padding:3px 0 3px 18px;margin-top:8px}
 h1{font-size:clamp(44px,5.25vw,70px);line-height:1.04;letter-spacing:-.043em;margin:28px 0 15px;width:fit-content;background:linear-gradient(177deg,#fff 28%,#f4ecff 60%,#c091f7);color:transparent;background-clip:text;-webkit-background-clip:text}
-header p{margin:0;color:#d9cfe9;font-size:17px;width:46%;max-width:470px;line-height:1.55;text-wrap:pretty}header strong{color:#e4a5ff}
+header p{margin:0;color:#d9cfe9;font-size:17px;width:46%;max-width:470px;line-height:1.55;text-wrap:pretty}
 button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}button{background:none;border:0}
 button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #dd90ff;outline-offset:3px}
 nav{position:sticky;top:0;background:#100b1df5;backdrop-filter:blur(16px);z-index:3;box-shadow:0 1px 0 #3b2a57,0 6px 25px #07041645;padding:17px 0}
@@ -29,10 +29,8 @@ nav .wrap{gap:12px;flex-wrap:wrap}.search{flex:1;position:relative;min-width:225
 .search svg{position:absolute;left:16px;color:#cd9fff}.search input{padding:0 14px 0 46px;min-width:0;width:100%;height:48px;border-radius:10px;background:#1a1428;border:1px solid #483360;caret-color:#da7fff}
 input::placeholder{color:#b4a7c7;opacity:1}.search input:focus{box-shadow:0 0 16px #a238df2b}
 .pills{padding:4px;background:#191325;border:1px solid #342549;border-radius:10px;gap:2px;color:#d1c5e1}
-.pills button,#fresh,select{font-size:14px;font-weight:600;height:38px;border-radius:7px;padding:0 15px}
-.pills button:hover{background:#2c1e41}.pills button[aria-pressed=true],#fresh[aria-pressed=true]{background:linear-gradient(115deg,#7215de,#a42ada);color:#fff;box-shadow:inset 0 1px 1px #da99ff85,0 0 16px #8113f74d}
-#fresh{height:48px;border:1px solid #87429e;background:#2c113f;color:#f5b5ff;border-radius:10px}
-#fresh:hover{border-color:#ed8dff}#fresh:before{content:"✦";margin-right:7px}
+.pills button,select{font-size:14px;font-weight:600;height:38px;border-radius:7px;padding:0 15px}
+.pills button:hover{background:#2c1e41}.pills button[aria-pressed=true]{background:linear-gradient(115deg,#7215de,#a42ada);color:#fff;box-shadow:inset 0 1px 1px #da99ff85,0 0 16px #8113f74d}
 .filters{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:22px 0 12px}
 select{border:1px solid #403058;background:#181325;max-width:100%;font-weight:500;padding:0 10px;color:#e3ddf2}
 select:hover,.copy:hover{border-color:#a76ce5}.reset{color:#d39dff;font-weight:600;font-size:14px;padding:9px}.reset:hover,summary:hover{color:white}
@@ -46,8 +44,10 @@ h2:after{content:"";height:1px;background:linear-gradient(90deg,#64368799,transp
 article{display:grid;grid-template-columns:minmax(0,1fr) 165px 42px;gap:18px;padding:19px 22px;align-items:center;overflow-wrap:anywhere}
 article+article{border-top:1px solid var(--line)}article:hover{background:#1d1530}.syntax{gap:10px;flex-wrap:wrap}
 code{font:700 17px/1.4 'SFMono-Regular',Consolas,'Liberation Mono',monospace;color:#d59bff;overflow-wrap:anywhere;min-width:0}
-em{font:700 11px Arial;color:#ffc1f6;background:#4b1959;border:1px solid #823d96;padding:3px 7px;border-radius:6px}
 article p{margin:5px 0 0;color:#e2dcea;font-size:15px}small{display:block;color:var(--muted);margin-top:6px;line-height:1.55}
+.variants{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.variant{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;max-width:100%;text-align:left;padding:7px 10px;min-height:36px;border-radius:8px;border:1px solid #513963;background:#241832;color:#cda8f6}
+.variant code{font-size:14px;color:#dfc4ff;font-weight:500}.variant svg{width:15px;height:15px;flex-shrink:0}.variant:hover{background:#402056;border-color:#9760cf}
 .tags{align-items:flex-start;flex-direction:column;gap:5px;font-size:13px;color:#c8bfd9}.tags b{font-weight:600;background:#2a2140;color:#d4beff;padding:3px 8px;border-radius:5px}
 article:not([data-rank="0"]) b{background:#3a183e;color:#ffb4eb}article[data-rank="4"] b{background:#3e233b;color:#ffd2af}
 .copy{height:42px;width:42px;border-radius:10px;justify-content:center;border:1px solid #4d366a;background:#221730;color:#d7adff}.copy:hover{color:#fff;background:#6025a2}
@@ -64,8 +64,8 @@ header .wrap{padding:clamp(110px,32vw,185px) 0 18px;text-align:center}
 header{background:#0e081e}.brand{justify-content:center}.wordmark{width:clamp(167px,50vw,230px);filter:drop-shadow(0 2px 6px #000) drop-shadow(0 0 9px #8d17e7)}
 header p{font-size:14px;max-width:410px;width:100%;margin:auto;line-height:1.4}
 h1{font-size:clamp(30px,8.75vw,39px);margin:7px auto 9px}.sky{width:100%;height:60vw;left:50%;mask-image:linear-gradient(180deg,#000 43%,transparent 98%)}
-.pills button,#fresh{font-size:12px;padding:0 7px}.pills button{flex:auto}select{font-size:13px;flex:auto;min-width:0}.filters{gap:6px}.count{width:auto;margin-left:auto;font-size:13px}h2{font-size:21px}article p{font-size:14px}code{font-size:16px}small{font-size:12px}.tags{font-size:12px}.reset{font-size:13px;padding:6px}.search input{height:44px;font-size:15px}.search svg{width:19px}}
-@media(max-width:370px){.pills button,#fresh{padding:0 4px;font-size:11px}.wrap{width:94%}#fresh:before{display:none}header p{font-size:13px}.search input{font-size:14px}}
+.pills button{font-size:12px;padding:0 7px}.pills button{flex:auto}select{font-size:13px;flex:auto;min-width:0}.filters{gap:6px}.count{width:auto;margin-left:auto;font-size:13px}h2{font-size:21px}article p{font-size:14px}code{font-size:16px}small{font-size:12px}.tags{font-size:12px}.reset{font-size:13px;padding:6px}.search input{height:44px;font-size:15px}.search svg{width:19px}}
+@media(max-width:370px){.pills button{padding:0 4px;font-size:11px}.wrap{width:94%}header p{font-size:13px}.search input{font-size:14px}}
 @media print{nav,.filters,.copy,.sky,#up,#toast,details,.brand,header:after{display:none}*{background:white!important;color:black!important;box-shadow:none!important}article{break-inside:avoid;padding:8px}h2{break-after:avoid}.list{overflow:visible}.wrap{width:100%}}
 </style>
 </head>
@@ -99,930 +99,937 @@ h1{font-size:clamp(30px,8.75vw,39px);margin:7px auto 9px}.sky{width:100%;height:
 <use href="#letters" fill="url(#metal)" stroke="url(#rim)" stroke-width="1.55" stroke-linejoin="round"/>
 </svg><span>PUBG MOBILE</span></div>
 <h1>Команды бота</h1>
-<p><strong>223 примера</strong> для игроков и администрации. Скопируйте команду и отправьте её в нужный чат Telegram.</p>
+<p>Команды для игроков и администрации. Скопируйте команду и отправьте её в чат.</p>
 </div></header>
 <nav aria-label="Поиск и доступ"><div class="wrap">
 <label class="search"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input id="q" aria-label="Поиск по командам" type="search" placeholder="Поиск по командам и описаниям" autocomplete="off"></label>
 <div class="pills"><button data-role="all" aria-pressed="true">Все</button><button data-role="member" aria-pressed="false">Игрокам</button><button data-role="staff" aria-pressed="false">Администрации</button></div>
-<button id="fresh" aria-pressed="false">Новые · 7</button>
 </div></nav>
 <main class="wrap">
 <div class="filters">
 <select id="group" aria-label="Раздел"><option value="">Все разделы</option><option value="g1">Быстрый старт</option><option value="g2">Личные инструменты</option><option value="g3">Анкеты и состав</option><option value="g4">Сквады и роли</option><option value="g5">Прогресс и награды</option><option value="g6">Магазин PX</option><option value="g7">Игры и турниры</option><option value="g8">Общение и наставники</option><option value="g9">Развлечения</option><option value="g10">Панель и отчёты</option><option value="g11">Заявки и наставничество</option><option value="g12">Модерация чата</option><option value="g13">Ранги и неактивность</option><option value="g14">Организация событий</option><option value="g15">Настройки и права</option></select>
 <select id="place" aria-label="Чат"><option value="">Все чаты</option><option value="c">Клан-чат</option><option value="a">Админ-чат</option><option value="p">Личные сообщения</option></select>
 <select id="rank" aria-label="Минимальный ранг"><option value="">Все ранги</option><option value="0">Для всех</option><option value="2">От администратора</option><option value="3">От заместителя</option><option value="4">Только лидер</option></select>
-<button class="reset">Сбросить</button><div class="count" aria-live="polite">Показано 223 из 223</div>
+<button class="reset">Сбросить</button><div class="count" aria-live="polite">Показано 225 из 225</div>
 </div>
 <details><summary>Как пользоваться примерами и кнопками</summary>
-<p>Замените @ник на имя пользователя Telegram, например @player_name. Часто можно ответить игроку. Ответ на сообщение имеет приоритет над @ником. Подставьте свои числа, текст и время. Варианты написания отправляйте по одному. В ЛС завершите заполнение анкеты перед использованием личных инструментов.</p>
+<p>Замените @ник на имя пользователя Telegram, например @player_name. Часто можно ответить игроку. При обработке заявки выбирайте один способ — ответ или @ник. Если они указывают на разных игроков, бот попросит уточнить цель. Подставьте свои числа, текст и время. Варианты написания отправляйте по одному. В ЛС завершите заполнение анкеты перед использованием личных инструментов.</p>
 <p>Ранги в боте — новобранец (0), участник (1), администратор (2), заместитель (3), сооснователь (4, права 3), лидер (4, владелец). Фильтр ранга показывает команды с выбранным минимальным порогом. Лидер может делегировать отдельные права. Служебные запросы по составу и заявкам лучше отправлять в админ-чат.</p>
 <p>В профиле кнопками открываются анкета, статистика, награды и инвентарь. Можно пригласить игрока, поблагодарить или вызвать на дуэль. В карточке розыгрыша можно вступить, выйти и посмотреть участников. Условия вступления в клан и отправку запроса в PUBG показывает /joinclan.</p>
 <p>В админ-панели доступны отчёты, журнал, заявки, экспорт и управление. Кнопки позволяют одобрить и отклонить заявки, открыть анкету вышедшего игрока, заблокировать его с ранга 3 и завершить розыгрыш с ранга 2. В разделе «Управление» лидер может создать резервную копию, переключить автокик, ограничить участников без анкет и посмотреть рейтинги.</p>
 </details>
 <div id="empty" hidden><h2>Совпадений нет</h2>Измените запрос или сбросьте фильтры.</div>
-<section id="g1"><h2><i>01</i>Быстрый старт <span>9</span></h2><div class="list"><article data-place="p" data-rank="0" data-new="0">
+<section id="g1"><h2><i>01</i>Быстрый старт <span>11</span></h2><div class="list"><article data-place="p" data-rank="0">
 <div><div class="syntax"><code>/start</code></div>
 <p>Заполнить анкету или посмотреть сохранённую. Начинает диалог заново.</p></div>
 <div class="tags"><span>Личные сообщения</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример /start" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="p" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример /start" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="p" data-rank="0">
 <div><div class="syntax"><code>/edit</code></div>
 <p>Изменить отдельное поле или пройти анкету заново.</p></div>
 <div class="tags"><span>Личные сообщения</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример /edit" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="p" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример /edit" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="p" data-rank="0">
 <div><div class="syntax"><code>/joinclan</code></div>
 <p>Открыть инструкцию по вступлению в PUBG после одобрения анкеты. Доступна ожидающим игрокам в чате.</p></div>
 <div class="tags"><span>Личные сообщения</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример /joinclan" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример /joinclan" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="acp" data-rank="0">
+<div><div class="syntax"><code>бот</code></div>
+<p>Бот ответит «На месте».</p></div>
+<div class="tags"><span>Оба чата и ЛС</span><b>Все участники</b></div>
+<button class="copy" aria-label="Скопировать пример бот" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="acp" data-rank="0">
+<div><div class="syntax"><code>пинг</code></div>
+<p>Бот ответит «Пинг в порядке, бот тоже».</p></div>
+<div class="tags"><span>Оба чата и ЛС</span><b>Все участники</b></div>
+<button class="copy" aria-label="Скопировать пример пинг" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>команды</code></div>
 <p>Открыть разделы справки и личные инструменты.</p><small>Варианты · помощь · хелп · help · хаб · новые команды · /hub</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример команды" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример команды" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>меню</code></div>
 <p>Кнопки команд, правил и ссылок альянса.</p><small>Варианты · главное меню · меню бота</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример меню" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример меню" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>правила</code></div>
 <p>Прочитать действующие правила чата.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример правила" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример правила" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>админы</code></div>
 <p>Посмотреть список администрации.</p><small>Варианты · кто админ · администрация · офицеры</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример админы" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример админы" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>альянс</code></div>
 <p>Получить ссылки на канал и чат.</p><small>Варианты · ссылка на альянс · ссылку на альянс · чат альянса · наш альянс</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример альянс" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример альянс" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>тт</code></div>
 <p>Открыть TikTok клана.</p><small>Варианты · клан тикток · клан тик ток · клан тт · тик ток клана · тикток клана · клановый тик ток · клановый тикток · есть клановый тик ток · есть клановый тикток · тик ток аккаунт · тикток аккаунт · tiktok клана · клан tiktok · клановый tiktok · тт клана · клан tt</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
 <button class="copy" aria-label="Скопировать пример тт" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article></div></section>
-<section id="g2"><h2><i>02</i>Личные инструменты <span>5</span></h2><div class="list"><article data-place="cp" data-rank="0" data-new="1">
-<div><div class="syntax"><code>мой актив</code><em>Новое</em></div>
-<p>График личной активности за всё время: всего сообщений, среднее за день и активные дни.</p></div>
+<section id="g2"><h2><i>02</i>Личные инструменты <span>5</span></h2><div class="list"><article data-place="cp" data-rank="0">
+<div><div class="syntax"><code>мой актив</code></div>
+<p>Личный график за всё время с общим числом сообщений, средним за день и числом активных дней.</p></div>
 <div class="tags"><span>Клан и ЛС</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример мой актив" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="cp" data-rank="0" data-new="1">
-<div><div class="syntax"><code>когда бонус</code><em>Новое</em></div>
+<button class="copy" aria-label="Скопировать пример мой актив" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="cp" data-rank="0">
+<div><div class="syntax"><code>когда бонус</code></div>
 <p>Проверить, когда можно снова получить награду. Сам бонус выдаётся в клан-чате.</p></div>
 <div class="tags"><span>Клан и ЛС</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример когда бонус" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="cp" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример когда бонус" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="cp" data-rank="0">
 <div><div class="syntax"><code>напомнить через 1 день сбор</code></div>
 <p>Создать напоминание в текущем чате. Подойдут «30 минут», «2ч», «полчаса», «неделю». Максимум 365 дней.</p><small>Варианты · сделать напоминание · напоминание · напомнить мне</small></div>
 <div class="tags"><span>Клан и ЛС</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример напомнить через 1 день сбор" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="cp" data-rank="0" data-new="1">
-<div><div class="syntax"><code>мои напоминания</code><em>Новое</em></div>
+<button class="copy" aria-label="Скопировать пример напомнить через 1 день сбор" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="cp" data-rank="0">
+<div><div class="syntax"><code>мои напоминания</code></div>
 <p>Список своих запланированных напоминаний в этом чате. По 10 записей на страницу.</p><small>Варианты · мои напоминания 2</small></div>
 <div class="tags"><span>Клан и ЛС</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример мои напоминания" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="cp" data-rank="0" data-new="1">
-<div><div class="syntax"><code>отменить напоминание 12</code><em>Новое</em></div>
+<button class="copy" aria-label="Скопировать пример мои напоминания" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="cp" data-rank="0">
+<div><div class="syntax"><code>отменить напоминание 12</code></div>
 <p>Отменить своё напоминание по номеру в том же чате, пока отправка не началась.</p><small>Варианты · отменить напоминание #12</small></div>
 <div class="tags"><span>Клан и ЛС</span><b>Все участники</b></div>
 <button class="copy" aria-label="Скопировать пример отменить напоминание 12" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article></div></section>
-<section id="g3"><h2><i>03</i>Анкеты и состав <span>20</span></h2><div class="list"><article data-place="c" data-rank="0" data-new="0">
+<section id="g3"><h2><i>03</i>Анкеты и состав <span>20</span></h2><div class="list"><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>кто я</code></div>
 <p>Открыть свою анкету.</p><small>Варианты · моё описание · мое описание · анкета · описание · инфо · кто ты</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример кто я" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример кто я" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>описание @ник</code></div>
 <p>Показать анкету другого игрока, если она заполнена.</p><small>Варианты · анкета @ник · инфо @ник · кто ты @ник</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример описание @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример описание @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>изменить город Казань</code></div>
 <p>Изменить своё поле. Доступны имя, ник, возраст, ID, пояс, город, режимы, о себе и клан.</p><small>Варианты · сменить · поменять · обновить · никнейм · айди · pubg_id · часовой пояс · режим · описание · осебе</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример изменить город Казань" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример изменить город Казань" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>ники</code></div>
 <p>Найти игровые ники и имена участников чата.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример ники" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример ники" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>земляки</code></div>
 <p>Найти игроков из своего города и поблизости.</p><small>Варианты · земляк</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример земляки" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример земляки" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>состав</code></div>
 <p>Посмотреть игроков с анкетами в чате.</p><small>Варианты · список · клан · состав все · все</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример состав" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример состав" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>состав в клане</code></div>
 <p>Кто уже принят в игровой клан.</p><small>Варианты · в клане список · игроки в клане · состав клан</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример состав в клане" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример состав в клане" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>состав ждут</code></div>
 <p>У кого анкета одобрена, но вступление ещё не подтверждено.</p><small>Варианты · ждут в клан · ожидают клан · не в клане список · ждут добавления · ждут добавления в клан</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример состав ждут" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример состав ждут" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>состав без анкеты</code></div>
 <p>Кто пока не заполнил анкету.</p><small>Варианты · без анкеты · не заполнили анкету · без анкет</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример состав без анкеты" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример состав без анкеты" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>состав вышли</code></div>
 <p>Посмотреть вышедших из клана.</p><small>Варианты · вышли из клана список · вышедшие · вышли</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример состав вышли" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример состав вышли" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>состав замороженные</code></div>
 <p>Игроки с ограничением или без анкеты.</p><small>Варианты · замороженные · заморожен · замороженный состав · список замороженных</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример состав замороженные" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример состав замороженные" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>подать заявку</code></div>
 <p>Отправить заполненную анкету на рассмотрение, если она ещё не одобрена.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример подать заявку" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример подать заявку" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>моя заявка</code></div>
 <p>Проверить последнее решение по анкете.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример моя заявка" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример моя заявка" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>отпуск 7д поездка</code></div>
 <p>Запросить от 1 до 60 дней. Изменённый запрос заменит предыдущий, если тот ещё не рассмотрели.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример отпуск 7д поездка" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример отпуск 7д поездка" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>продлить отпуск 3д</code></div>
 <p>Запросить дополнительные дни к одобренному отпуску.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример продлить отпуск 3д" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример продлить отпуск 3д" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>мой отпуск</code></div>
 <p>Посмотреть дату окончания отпуска.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример мой отпуск" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример мой отпуск" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>вернулся</code></div>
 <p>Завершить свой отпуск досрочно.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример вернулся" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример вернулся" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>жалоба @ник причина</code></div>
 <p>Передать жалобу администрации. Исходная команда видна в чате.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример жалоба @ник причина" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример жалоба @ник причина" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>варны @ник</code></div>
 <p>Посмотреть число предупреждений игрока.</p><small>Варианты · преды @ник</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример варны @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример варны @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>автокик статус</code></div>
 <p>Узнать, включено ли исключение за отсутствие анкеты.</p><small>Варианты · автокик · статус автокика · автокик status</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
 <button class="copy" aria-label="Скопировать пример автокик статус" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article></div></section>
-<section id="g4"><h2><i>04</i>Сквады и роли <span>15</span></h2><div class="list"><article data-place="c" data-rank="0" data-new="0">
+<section id="g4"><h2><i>04</i>Сквады и роли <span>15</span></h2><div class="list"><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>режимы</code></div>
 <p>Посмотреть предпочтения в анкете.</p><small>Варианты · мои режимы</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример режимы" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример режимы" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>+режим тдм</code></div>
 <p>Добавить режим. Доступны Классика, Метро, Мир чудес, ТДМ, Ultimate и Payload.</p><small>Варианты · +режимы</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример +режим тдм" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример +режим тдм" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>-режим тдм</code></div>
 <p>Убрать режим из анкеты.</p><small>Варианты · -режимы</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример -режим тдм" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример -режим тдм" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>кто в тдм</code></div>
 <p>Позвать игроков по режиму. Вместо ТДМ укажите другой режим.</p><small>Варианты · го в тдм · газ в тдм · кто дтм · кто в классику · кто в метро · кто в мир чудес · кто в ultimate · кто в payload · погнали · пойдем · ищу · собираю</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример кто в тдм" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример кто в тдм" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>моя роль</code></div>
 <p>Проверить роль и доступные варианты.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример моя роль" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример моя роль" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>+роль снайпер</code></div>
 <p>Назначить себе роль. Варианты — снайпер, рашер, саппорт, igl, водитель, скаут, универсал.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример +роль снайпер" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример +роль снайпер" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>-роль</code></div>
 <p>Вернуться к роли «универсал».</p><small>Варианты · -роли</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример -роль" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример -роль" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>найти снайпера</code></div>
 <p>Найти участников по роли.</p><small>Варианты · нужен саппорт</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример найти снайпера" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример найти снайпера" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>сквад классика 21:00</code></div>
 <p>Создать сбор до четырёх игроков. Время московское, без времени сбор длится час. На карточке есть напоминание за 5 минут.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример сквад классика 21:00" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример сквад классика 21:00" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>ищу тиммейта</code></div>
 <p>Открыть сбор на двоих.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример ищу тиммейта" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример ищу тиммейта" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>подбор сквада</code></div>
 <p>Подобрать до трёх напарников по режимам, поясу, роли и активности.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример подбор сквада" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример подбор сквада" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>сквады</code></div>
 <p>Открытые сборы.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример сквады" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример сквады" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>мой сквад</code></div>
 <p>Сборы с вашим участием.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример мой сквад" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример мой сквад" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>рандом сквад</code></div>
 <p>Выбрать до четырёх случайных участников.</p><small>Варианты · сквад рандом</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример рандом сквад" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример рандом сквад" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>разделить 4</code></div>
 <p>Разделить последний свой сбор на команды по 1–16 человек. Администрация может разделить чужой сбор.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
 <button class="copy" aria-label="Скопировать пример разделить 4" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article></div></section>
-<section id="g5"><h2><i>05</i>Прогресс и награды <span>20</span></h2><div class="list"><article data-place="c" data-rank="0" data-new="0">
+<section id="g5"><h2><i>05</i>Прогресс и награды <span>20</span></h2><div class="list"><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>профиль</code></div>
 <p>Карточка, баланс, награды и действия с игроком. Можно добавить @ник или ответить на сообщение.</p><small>Варианты · мой профиль · профиль @ник</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример профиль" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример профиль" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>статистика</code></div>
 <p>Число сообщений за 24 часа, 7 и 30 дней. Можно ответить игроку.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример статистика" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример статистика" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>профиль xp</code></div>
 <p>Узнать уровень, опыт и прогресс.</p><small>Варианты · мой xp · уровень · xp</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример профиль xp" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример профиль xp" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>топ xp</code></div>
 <p>Рейтинг по опыту.</p><small>Варианты · рейтинг xp · топ уровней · рейтинг участников</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример топ xp" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример топ xp" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>актив день</code></div>
 <p>Лидеры по сообщениям за 24 часа.</p><small>Варианты · стата день · топ день</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример актив день" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример актив день" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>актив неделя</code></div>
 <p>Рейтинг за 7 дней.</p><small>Варианты · стата неделя · топ неделя</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример актив неделя" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример актив неделя" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>актив месяц</code></div>
 <p>Рейтинг за 30 дней.</p><small>Варианты · стата месяц · топ месяц</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример актив месяц" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример актив месяц" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>топ</code></div>
 <p>Общая активность чата.</p><small>Варианты · топ чата · стата чата · статистика чата · стата · актив · активность · топ активности</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример топ" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример топ" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>бонус</code></div>
 <p>Получить XP и PX за ежедневный вход. Перерыв между наградами 20 часов.</p><small>Варианты · ежедневка · ежедневная награда · награда</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример бонус" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример бонус" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>задания</code></div>
 <p>Проверить ежедневные и еженедельные цели.</p><small>Варианты · прогресс</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример задания" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример задания" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>ежедневные</code></div>
 <p>Показать только задания дня.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример ежедневные" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример ежедневные" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>еженедельные</code></div>
 <p>Показать только задания недели.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример еженедельные" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример еженедельные" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>забрать награду</code></div>
 <p>Получить XP и PX за закрытые наборы заданий.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример забрать награду" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример забрать награду" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>достижения</code></div>
 <p>Проверить доступные и открытые значки.</p><small>Варианты · мои достижения</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример достижения" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример достижения" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>значки 1 2 3</code></div>
 <p>Выбрать до трёх открытых значков для профиля.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример значки 1 2 3" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример значки 1 2 3" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>сезон</code></div>
 <p>Открыть текущий сезон, уровни и награды.</p><small>Варианты · пропуск · награды сезона</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример сезон" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример сезон" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>топ сезона</code></div>
 <p>Десятка лидеров текущего сезона.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример топ сезона" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример топ сезона" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>история сезонов</code></div>
 <p>Посмотреть свои очки по сезонам.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример история сезонов" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример история сезонов" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>+реп @ник</code></div>
 <p>Поблагодарить игрока и дать ему 15 XP. Для той же пары действует интервал 12 часов.</p><small>Варианты · спасибо · репутация + · rep+</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример +реп @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример +реп @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>репутация</code></div>
 <p>Количество благодарностей вам или игроку, на сообщение которого вы ответили.</p><small>Варианты · моя репутация · реп</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
 <button class="copy" aria-label="Скопировать пример репутация" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article></div></section>
-<section id="g6"><h2><i>06</i>Магазин PX <span>10</span></h2><div class="list"><article data-place="c" data-rank="0" data-new="0">
+<section id="g6"><h2><i>06</i>Магазин PX <span>10</span></h2><div class="list"><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>баланс</code></div>
 <p>Сколько PX на счету.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример баланс" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример баланс" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>магазин</code></div>
 <p>Открыть каталог предметов и цены.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример магазин" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример магазин" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>инвентарь</code></div>
 <p>Показать купленные предметы.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример инвентарь" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример инвентарь" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>купить 2</code></div>
 <p>Купить предмет по номеру за PX.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример купить 2" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример купить 2" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>надеть 2</code></div>
 <p>Выбрать купленное оформление.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример надеть 2" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример надеть 2" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>титул Капитан</code></div>
 <p>Установить надпись для предмета №2, до 48 знаков.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример титул Капитан" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример титул Капитан" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>приветствие Всем привет</code></div>
 <p>Задать текст приветствия для предмета №6.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример приветствие Всем привет" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример приветствие Всем привет" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>подарить @ник 100</code></div>
 <p>Перевести игроку указанную сумму PX.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример подарить @ник 100" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример подарить @ник 100" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>топ богатых</code></div>
 <p>Посмотреть десять крупнейших балансов.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример топ богатых" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример топ богатых" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>история операций</code></div>
 <p>Последние 20 операций по своему счёту.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
 <button class="copy" aria-label="Скопировать пример история операций" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article></div></section>
-<section id="g7"><h2><i>07</i>Игры и турниры <span>18</span></h2><div class="list"><article data-place="c" data-rank="0" data-new="0">
+<section id="g7"><h2><i>07</i>Игры и турниры <span>18</span></h2><div class="list"><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>битва</code></div>
 <p>Открыть одиночную битву. Выбирайте укрытие или атаку кнопками.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример битва" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример битва" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>битва 2</code></div>
 <p>Начать командную битву отрядами до двух или четырёх игроков.</p><small>Варианты · битва 4</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример битва 2" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример битва 2" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>битвы</code></div>
 <p>Посмотреть текущие битвы.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример битвы" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример битвы" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>дуэль @ник</code></div>
 <p>Вызвать соперника. Он принимает вызов кнопкой.</p><small>Варианты · пвп · pvp · 1v1</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример дуэль @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример дуэль @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>топ дуэлей</code></div>
 <p>Посмотреть рейтинг побед.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример топ дуэлей" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример топ дуэлей" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>викторина</code></div>
 <p>Запустить вопрос по игре. На ответ даётся одна попытка.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример викторина" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример викторина" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>угадай игрока</code></div>
 <p>Опознать игрока по статистике. Нужно минимум три анкеты.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример угадай игрока" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример угадай игрока" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>тайный агент</code></div>
 <p>Получить секретную цель в ЛС до полуночи по Москве. Сначала откройте /start.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример тайный агент" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример тайный агент" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>агент итог</code></div>
 <p>Проверить цель и получить 100 PX при успехе.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример агент итог" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример агент итог" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>турниры</code></div>
 <p>Показать открытый турнир и ход матчей.</p><small>Варианты · турнир · турнир сетка</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример турниры" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример турниры" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>турнир вступить</code></div>
 <p>Занять свободное место до старта.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример турнир вступить" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример турнир вступить" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>мой соперник</code></div>
 <p>Показать турнирную сетку с вашим участием.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример мой соперник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример мой соперник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>результат 40:32</code></div>
 <p>Сообщить счёт текущей пары, свои очки указывайте первыми. Соперник подтверждает или оспаривает.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример результат 40:32" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример результат 40:32" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>чемпионы</code></div>
 <p>Рейтинг по победам в турнирах.</p><small>Варианты · рейтинг турниров</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример чемпионы" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример чемпионы" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>история турниров</code></div>
 <p>Итоги и матчи последних десяти турниров.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример история турниров" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="ac" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример история турниров" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="ac" data-rank="0">
 <div><div class="syntax"><code>активные розыгрыши</code></div>
 <p>Найти открытые розыгрыши. Для участия нажмите кнопку на посте, нужна анкета и статус в клане. В админ-чате нужен ранг 2+.</p><small>Варианты · список розыгрышей · розыгрыши · итоги розыгрыша</small></div>
 <div class="tags"><span>Оба чата</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример активные розыгрыши" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="ac" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример активные розыгрыши" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="ac" data-rank="0">
 <div><div class="syntax"><code>итоги розыгрыша 8</code></div>
 <p>Узнать результат по номеру. В админ-чате нужен ранг 2+.</p><small>Варианты · итоги розыгрыша #8</small></div>
 <div class="tags"><span>Оба чата</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример итоги розыгрыша 8" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="ac" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример итоги розыгрыша 8" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="ac" data-rank="0">
 <div><div class="syntax"><code>история розыгрышей</code></div>
 <p>Архив результатов. В админ-чате нужен ранг 2+.</p><small>Варианты · итоги розыгрышей</small></div>
 <div class="tags"><span>Оба чата</span><b>Все участники</b></div>
 <button class="copy" aria-label="Скопировать пример история розыгрышей" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article></div></section>
-<section id="g8"><h2><i>08</i>Общение и наставники <span>11</span></h2><div class="list"><article data-place="c" data-rank="0" data-new="0">
+<section id="g8"><h2><i>08</i>Общение и наставники <span>11</span></h2><div class="list"><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>мой прогресс</code></div>
 <p>Срок испытания, матчи и отзывы.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример мой прогресс" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример мой прогресс" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>мой наставник</code></div>
 <p>Проверить назначение наставника.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример мой наставник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример мой наставник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>стать наставником</code></div>
 <p>Сообщить администрации о готовности помогать.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример стать наставником" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример стать наставником" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>мои подопечные</code></div>
 <p>Показать закреплённых за вами новичков.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример мои подопечные" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример мои подопечные" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>отзыв @ник Отличная игра</code></div>
 <p>Наставнику — оставить отзыв о своём подопечном.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример отзыв @ник Отличная игра" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример отзыв @ник Отличная игра" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>топ наставников</code></div>
 <p>Рейтинг по успешным испытаниям учеников.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример топ наставников" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример топ наставников" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>пара @ник</code></div>
 <p>Указать партнёра в анкетах.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример пара @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример пара @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>расстаться</code></div>
 <p>Снять статус пары.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример расстаться" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример расстаться" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>совместимость @ник</code></div>
 <p>Шуточная оценка совместимости на день.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример совместимость @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример совместимость @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>комплимент @ник</code></div>
 <p>Передать случайный комплимент.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример комплимент @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример комплимент @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>обнять @ник</code></div>
 <p>Отправить игровое действие. Укажите адресата после любой команды из списка.</p><small>Варианты · пожать руку · дать пять · похвалить · погладить · ударить · подстрелить · реанимировать · выпить чай · подарить буст</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
 <button class="copy" aria-label="Скопировать пример обнять @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article></div></section>
-<section id="g9"><h2><i>09</i>Развлечения <span>18</span></h2><div class="list"><article data-place="c" data-rank="0" data-new="0">
+<section id="g9"><h2><i>09</i>Развлечения <span>18</span></h2><div class="list"><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>развлечения</code></div>
 <p>Короткая справка о мини-играх.</p><small>Варианты · развлекательные команды</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример развлечения" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример развлечения" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>анекдот</code></div>
 <p>Получить случайную шутку про PUBG вне расписания.</p><small>Варианты · шутка · расскажи шутку</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример анекдот" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример анекдот" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>шар Победим?</code></div>
 <p>Спросить у магического шара.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример шар Победим?" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример шар Победим?" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>инфа победа</code></div>
 <p>Получить случайную вероятность события.</p><small>Варианты · вероятность</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример инфа победа" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример инфа победа" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>монетка</code></div>
 <p>Бросить монетку.</p><small>Варианты · орёл или решка · орел или решка</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример монетка" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример монетка" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>кубик</code></div>
 <p>Бросить кубик от 1 до 6.</p><small>Варианты · кость · кости</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример кубик" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример кубик" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>выбери Эрангель или Ливик</code></div>
 <p>Выбрать один из вариантов через «или» или запятую.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример выбери Эрангель или Ливик" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример выбери Эрангель или Ливик" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>кто затащит</code></div>
 <p>Выбрать случайного игрока для шуточного прогноза.</p><small>Варианты · кто первый умрёт · кто крыса · кто бот</small></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример кто затащит" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример кто затащит" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>мой скилл</code></div>
 <p>Получить шуточную оценку навыка в процентах.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример мой скилл" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример мой скилл" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>мой кд</code></div>
 <p>Узнать выдуманный показатель K/D.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример мой кд" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример мой кд" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>мой лут</code></div>
 <p>Получить случайный набор экипировки.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример мой лут" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример мой лут" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>куда падаем</code></div>
 <p>Выбрать место высадки.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример куда падаем" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример куда падаем" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>оружие дня</code></div>
 <p>Узнать своё оружие на сегодня.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример оружие дня" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример оружие дня" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>отмазка</code></div>
 <p>Придумать причину неудачи.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример отмазка" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример отмазка" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>рандом ник</code></div>
 <p>Сгенерировать игровой псевдоним.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример рандом ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример рандом ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>цитата дня</code></div>
 <p>Прочитать фразу на сегодня.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример цитата дня" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример цитата дня" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>испытание</code></div>
 <p>Получить случайную игровую задачу.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
-<button class="copy" aria-label="Скопировать пример испытание" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0" data-new="0">
+<button class="copy" aria-label="Скопировать пример испытание" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="0">
 <div><div class="syntax"><code>предсказание</code></div>
 <p>Узнать шуточный прогноз.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Все участники</b></div>
 <button class="copy" aria-label="Скопировать пример предсказание" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article></div></section>
-<section id="g10"><h2><i>10</i>Панель и отчёты <span>22</span></h2><div class="list"><article data-place="a" data-rank="2" data-new="1">
-<div><div class="syntax"><code>очередь заявок</code><em>Новое</em></div>
+<section id="g10"><h2><i>10</i>Панель и отчёты <span>22</span></h2><div class="list"><article data-place="a" data-rank="2">
+<div><div class="syntax"><code>очередь заявок</code></div>
 <p>Количество заявок по типу, время первой и десять самых старых с номерами.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример очередь заявок" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2" data-new="1">
-<div><div class="syntax"><code>сроки анкет</code><em>Новое</em></div>
+<button class="copy" aria-label="Скопировать пример очередь заявок" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2">
+<div><div class="syntax"><code>сроки анкет</code></div>
 <p>Первые 15 участников, ожидающих заполнения анкеты, сроки и состояние автокика. Команда никого не исключает.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример сроки анкет" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2" data-new="1">
-<div><div class="syntax"><code>автошутки</code><em>Новое</em></div>
+<button class="copy" aria-label="Скопировать пример сроки анкет" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2">
+<div><div class="syntax"><code>автошутки</code></div>
 <p>Проверить время следующей публикации или повтора и остаток очереди. Ничего не отправляет в клан.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример автошутки" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="ac" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример автошутки" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="ac" data-rank="2">
 <div><div class="syntax"><code>команды админа</code></div>
 <p>Открыть справку по модерации. В админ-чате также работают «команда», «команды», «помощь», «help».</p><small>Варианты · помощь админа · в клане также админ помощь · админ команды · админкоманды · help admin · admin help · admin commands</small></div>
 <div class="tags"><span>Оба чата</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример команды админа" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример команды админа" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2">
 <div><div class="syntax"><code>панель</code></div>
 <p>Открыть сводку и кнопки администрирования.</p><small>Варианты · панель лидера · панель управления</small></div>
 <div class="tags"><span>Админ-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример панель" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="4" data-new="0">
+<button class="copy" aria-label="Скопировать пример панель" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="4">
 <div><div class="syntax"><code>панель лидера</code></div>
 <p>Вызвать панель из клана. Результат придёт в админ-чат.</p><small>Варианты · панель · лидер панель · панель управления</small></div>
 <div class="tags"><span>Клан-чат</span><b>Только лидер</b></div>
-<button class="copy" aria-label="Скопировать пример панель лидера" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример панель лидера" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2">
 <div><div class="syntax"><code>сводка</code></div>
-<p>Статистика за семь дней. Для другого периода укажите 1–45 дней.</p><small>Варианты · отчёт · отчет 14д · отчёт 30</small></div>
+<p>Лидеры и отличившиеся — только действующие участники чата. История входов, выходов и модерации сохраняется. По умолчанию показаны 7 дней, можно выбрать от 1 до 45.</p><small>Варианты · отчёт · отчет 14д · отчёт 30</small></div>
 <div class="tags"><span>Админ-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример сводка" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример сводка" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2">
 <div><div class="syntax"><code>диагностика</code></div>
 <p>Проверить целостность SQLite, время работы фоновых задач и права бота.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример диагностика" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример диагностика" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2">
 <div><div class="syntax"><code>модерация</code></div>
 <p>Открыть категории журнала и счётчики событий.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример модерация" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример модерация" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2">
 <div><div class="syntax"><code>журнал</code></div>
 <p>Показать журнал модерации с навигацией.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример журнал" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример журнал" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2">
 <div><div class="syntax"><code>проверка состава</code></div>
 <p>Обновить имена Telegram и открыть список с переключателем ID.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример проверка состава" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример проверка состава" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2">
 <div><div class="syntax"><code>найти 123456789</code></div>
 <p>Найти игрока по PUBG ID.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример найти 123456789" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример найти 123456789" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2">
 <div><div class="syntax"><code>новички 7д</code></div>
 <p>Показать присоединившихся за период.</p><small>Варианты · новички</small></div>
 <div class="tags"><span>Админ-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример новички 7д" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример новички 7д" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2">
 <div><div class="syntax"><code>дубликаты</code></div>
 <p>Найти повторяющиеся PUBG ID.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример дубликаты" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример дубликаты" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2">
 <div><div class="syntax"><code>бывшие</code></div>
 <p>Открыть архив участников.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример бывшие" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="3" data-new="0">
+<button class="copy" aria-label="Скопировать пример бывшие" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="3">
 <div><div class="syntax"><code>восстановить @ник</code></div>
 <p>Снять архивный статус. Это не возвращает игрока в чат автоматически.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Заместитель 3+</b></div>
-<button class="copy" aria-label="Скопировать пример восстановить @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="3" data-new="0">
+<button class="copy" aria-label="Скопировать пример восстановить @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="3">
 <div><div class="syntax"><code>экспорт состава</code></div>
 <p>Получить таблицу Excel в админ-чате.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Заместитель 3+</b></div>
-<button class="copy" aria-label="Скопировать пример экспорт состава" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример экспорт состава" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2">
 <div><div class="syntax"><code>досье @ник</code></div>
 <p>Открыть сводку по игроку и до 100 последних событий.</p><small>Варианты · проверка @ник · история @ник</small></div>
 <div class="tags"><span>Админ-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример досье @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример досье @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2">
 <div><div class="syntax"><code>заметка @ник Тренировка</code></div>
 <p>Добавить служебную заметку.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример заметка @ник Тренировка" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример заметка @ник Тренировка" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2">
 <div><div class="syntax"><code>заметки @ник</code></div>
 <p>Прочитать активные заметки и отзывы.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример заметки @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример заметки @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2">
 <div><div class="syntax"><code>причина @ник</code></div>
 <p>Найти последнюю запись о муте, варне, бане или исключении.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример причина @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример причина @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2">
 <div><div class="syntax"><code>ник @ник Falcon</code></div>
 <p>Заменить игровой ник младшего по рангу, до 40 знаков.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Админ 2+</b></div>
 <button class="copy" aria-label="Скопировать пример ник @ник Falcon" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article></div></section>
-<section id="g11"><h2><i>11</i>Заявки и наставничество <span>17</span></h2><div class="list"><article data-place="a" data-rank="2" data-new="0">
+<section id="g11"><h2><i>11</i>Заявки и наставничество <span>17</span></h2><div class="list"><article data-place="a" data-rank="2">
 <div><div class="syntax"><code>заявки</code></div>
 <p>Получить до десяти ожидающих заявок с кнопками решений.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример заявки" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример заявки" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2">
 <div><div class="syntax"><code>кандидаты</code></div>
 <p>Показать только анкеты на рассмотрении.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример кандидаты" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример кандидаты" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2">
 <div><div class="syntax"><code>жалобы</code></div>
 <p>Показать только жалобы.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример жалобы" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2" data-new="0">
-<div><div class="syntax"><code>принять 12</code></div>
-<p>Одобрить заявку по номеру. Для анкеты это шаг до подтверждения участия в PUBG.</p></div>
-<div class="tags"><span>Админ-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример принять 12" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2" data-new="0">
-<div><div class="syntax"><code>отклонить 12 причина</code></div>
-<p>Отказать по номеру с необязательной причиной.</p></div>
-<div class="tags"><span>Админ-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример отклонить 12 причина" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример жалобы" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="ac" data-rank="2">
+<div><div class="syntax"><code>принять @ник</code></div>
+<p>Одобрить заявку игрока. Можно ответить «принять» на его сообщение или на карточку заявки. Вступление в PUBG подтверждается отдельно.</p><div class="variants"><button class="variant" title="Скопировать вариант" aria-label="Скопировать вариант принять"><code>принять</code><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></div></div>
+<div class="tags"><span>Оба чата</span><b>Админ 2+</b></div>
+<button class="copy" aria-label="Скопировать пример принять @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="ac" data-rank="2">
+<div><div class="syntax"><code>отклонить @ник</code></div>
+<p>Отклонить заявку. Можно ответить «отклонить» на сообщение игрока или карточку заявки. В конце можно указать причину.</p><div class="variants"><button class="variant" title="Скопировать вариант" aria-label="Скопировать вариант отклонить"><code>отклонить</code><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button><button class="variant" title="Скопировать вариант" aria-label="Скопировать вариант отклонить @ник причина"><code>отклонить @ник причина</code><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></div></div>
+<div class="tags"><span>Оба чата</span><b>Админ 2+</b></div>
+<button class="copy" aria-label="Скопировать пример отклонить @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2">
 <div><div class="syntax"><code>ожидают принятия</code></div>
 <p>Кто в чате уже получил одобрение и ожидает вступления в игру.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример ожидают принятия" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="ac" data-rank="3" data-new="0">
+<button class="copy" aria-label="Скопировать пример ожидают принятия" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="ac" data-rank="3">
 <div><div class="syntax"><code>принят @ник</code></div>
 <p>Подтвердить вступление в PUBG. Нужна одобренная анкета и свободное место.</p><small>Варианты · в клане · +клан · вошёл в клан · вошел в клан</small></div>
 <div class="tags"><span>Оба чата</span><b>Заместитель 3+</b></div>
-<button class="copy" aria-label="Скопировать пример принят @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="ac" data-rank="3" data-new="0">
+<button class="copy" aria-label="Скопировать пример принят @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="ac" data-rank="3">
 <div><div class="syntax"><code>не в клане @ник</code></div>
 <p>Убрать отметку участия, оставив игрока в ожидании при наличии одобрения.</p><small>Варианты · -клан</small></div>
 <div class="tags"><span>Оба чата</span><b>Заместитель 3+</b></div>
-<button class="copy" aria-label="Скопировать пример не в клане @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="ac" data-rank="3" data-new="0">
+<button class="copy" aria-label="Скопировать пример не в клане @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="ac" data-rank="3">
 <div><div class="syntax"><code>исключён @ник</code></div>
 <p>Отметить выход из игрового клана без бана в Telegram.</p><small>Варианты · исключен · вышел из клана · покинул клан · вышел с клана</small></div>
 <div class="tags"><span>Оба чата</span><b>Заместитель 3+</b></div>
-<button class="copy" aria-label="Скопировать пример исключён @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример исключён @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2">
 <div><div class="syntax"><code>отпуска</code></div>
 <p>Узнать, кто в отпуске и до какой даты.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример отпуска" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример отпуска" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2">
 <div><div class="syntax"><code>завершить отпуск @ник</code></div>
 <p>Завершить отпуск младшего по рангу.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример завершить отпуск @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример завершить отпуск @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2">
 <div><div class="syntax"><code>испытание @ник 3д</code></div>
 <p>Назначить испытательный срок на 1–90 дней и обнулить счётчик матчей.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример испытание @ник 3д" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример испытание @ник 3д" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2">
 <div><div class="syntax"><code>испытания</code></div>
 <p>Открыть список испытательных сроков.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример испытания" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример испытания" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2">
 <div><div class="syntax"><code>назначить наставника @ученик @наставник</code></div>
 <p>Закрепить наставника за игроком. Можно ответить ученику и указать только наставника.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример назначить наставника @ученик @наставник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример назначить наставника @ученик @наставник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2">
 <div><div class="syntax"><code>матч @ник</code></div>
 <p>Засчитать один матч испытания.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример матч @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример матч @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2">
 <div><div class="syntax"><code>зачёт @ник</code></div>
 <p>Завершить испытание успешно. Вступление подтверждается отдельно.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример зачёт @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример зачёт @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2">
 <div><div class="syntax"><code>незачёт @ник</code></div>
 <p>Завершить испытание без зачёта.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Админ 2+</b></div>
 <button class="copy" aria-label="Скопировать пример незачёт @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article></div></section>
-<section id="g12"><h2><i>12</i>Модерация чата <span>29</span></h2><div class="list"><article data-place="c" data-rank="2" data-new="0">
+<section id="g12"><h2><i>12</i>Модерация чата <span>29</span></h2><div class="list"><article data-place="c" data-rank="2">
 <div><div class="syntax"><code>изменить ник Falcon @ник</code></div>
 <p>Изменить поле чужой анкеты. Поля совпадают с личной командой.</p><small>Варианты · сменить · поменять · обновить</small></div>
 <div class="tags"><span>Клан-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример изменить ник Falcon @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример изменить ник Falcon @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2">
 <div><div class="syntax"><code>общий сбор</code></div>
-<p>Отметить действующих участников чата группами до пяти человек.</p></div>
+<p>Позвать участников сейчас группами до пяти человек. Время встречи в сообщении указывается по Москве.</p><div class="variants"><button class="variant" title="Скопировать вариант" aria-label="Скопировать вариант общий сбор в 21:00"><code>общий сбор в 21:00</code><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button><button class="variant" title="Скопировать вариант" aria-label="Скопировать вариант объявление Сбор в 21:00"><code>объявление Сбор в 21:00</code><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></div></div>
 <div class="tags"><span>Клан-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример общий сбор" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример общий сбор" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2">
 <div><div class="syntax"><code>сбор онлайн</code></div>
 <p>Перечислить пользователей с @именем и активностью за полчаса.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример сбор онлайн" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример сбор онлайн" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2">
 <div><div class="syntax"><code>сбор админов</code></div>
 <p>Перечислить @имена администрации в чате.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример сбор админов" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример сбор админов" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2">
 <div><div class="syntax"><code>очистить 10</code></div>
 <p>Удалить 1–50 предыдущих сообщений после подтверждения. По умолчанию 10.</p><small>Варианты · дел</small></div>
 <div class="tags"><span>Клан-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример очистить 10" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример очистить 10" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2">
 <div><div class="syntax"><code>варн @ник 7д флуд</code></div>
 <p>Оформить предупреждение. Без срока действует до снятия. При лимите бот исключает игрока.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример варн @ник 7д флуд" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример варн @ник 7д флуд" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2">
 <div><div class="syntax"><code>снять варн @ник</code></div>
 <p>Снять последнее активное предупреждение.</p><small>Варианты · -варн</small></div>
 <div class="tags"><span>Клан-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример снять варн @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример снять варн @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2">
 <div><div class="syntax"><code>снять варны @ник</code></div>
 <p>Снять все активные предупреждения.</p><small>Варианты · разварн</small></div>
 <div class="tags"><span>Клан-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример снять варны @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример снять варны @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2">
 <div><div class="syntax"><code>варн лист</code></div>
 <p>Показать предупреждения, флуд и неактивность.</p><small>Варианты · список варнов · кто с варнами</small></div>
 <div class="tags"><span>Клан-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример варн лист" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример варн лист" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2">
 <div><div class="syntax"><code>варн инфо @ник</code></div>
 <p>Проверить предупреждения, попытки входа и блокировку.</p><small>Варианты · инфо варн · статус варн · попытки · статус вход</small></div>
 <div class="tags"><span>Клан-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример варн инфо @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример варн инфо @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2">
 <div><div class="syntax"><code>мут @ник 2ч30м флуд</code></div>
 <p>Временно запретить писать. По умолчанию один час, число без единицы означает минуты.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример мут @ник 2ч30м флуд" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример мут @ник 2ч30м флуд" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2">
 <div><div class="syntax"><code>размут @ник</code></div>
 <p>Вернуть право писать.</p><small>Варианты · снять мут · анмут · unmute</small></div>
 <div class="tags"><span>Клан-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример размут @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример размут @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2">
 <div><div class="syntax"><code>муты</code></div>
 <p>Открыть список действующих мутов и ограничений за флуд.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример муты" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример муты" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2">
 <div><div class="syntax"><code>кик @ник причина</code></div>
 <p>Исключить без постоянной блокировки. Можно указать Telegram ID вместо @ника.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример кик @ник причина" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="3" data-new="0">
+<button class="copy" aria-label="Скопировать пример кик @ник причина" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="3">
 <div><div class="syntax"><code>бан @ник 1д причина</code></div>
 <p>Заблокировать на срок или навсегда без срока. Допустим Telegram ID.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Заместитель 3+</b></div>
-<button class="copy" aria-label="Скопировать пример бан @ник 1д причина" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="3" data-new="0">
+<button class="copy" aria-label="Скопировать пример бан @ник 1д причина" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="3">
 <div><div class="syntax"><code>разбан @ник</code></div>
 <p>Снять бан и сбросить попытки входа. Допустим Telegram ID.</p><small>Варианты · анбан · unban · снять бан</small></div>
 <div class="tags"><span>Клан-чат</span><b>Заместитель 3+</b></div>
-<button class="copy" aria-label="Скопировать пример разбан @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример разбан @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="2">
 <div><div class="syntax"><code>баны</code></div>
 <p>Посмотреть список активных банов.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример баны" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="3" data-new="0">
+<button class="copy" aria-label="Скопировать пример баны" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="3">
 <div><div class="syntax"><code>амнистия @ник</code></div>
 <p>Снять бан и предупреждения, сбросить счётчики флуда и неактива.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Заместитель 3+</b></div>
-<button class="copy" aria-label="Скопировать пример амнистия @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример амнистия @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2">
 <div><div class="syntax"><code>отменить 12</code></div>
 <p>Отменить действие по номеру в журнале. Варн или заметка — с ранга 2, мут или бан — с 3.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример отменить 12" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример отменить 12" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2">
 <div><div class="syntax"><code>заморозить @ник</code></div>
 <p>Закрыть доступ до заполнения анкеты.</p><small>Варианты · лок · lock</small></div>
 <div class="tags"><span>Клан-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример заморозить @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример заморозить @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2">
 <div><div class="syntax"><code>разморозить @ник</code></div>
 <p>Снять заморозку участника.</p><small>Варианты · анлок · unlock</small></div>
 <div class="tags"><span>Клан-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример разморозить @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример разморозить @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2">
 <div><div class="syntax"><code>заморозка без анкет</code></div>
 <p>Ограничить участников без заполненной анкеты.</p><small>Варианты · заморозить без анкет</small></div>
 <div class="tags"><span>Клан-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример заморозка без анкет" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример заморозка без анкет" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2">
 <div><div class="syntax"><code>автокик вкл</code></div>
 <p>Включить исключение за отсутствие анкеты и обновить таймер ожидания.</p><small>Варианты · автокик включить · включить автокик · автокик on</small></div>
 <div class="tags"><span>Клан-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример автокик вкл" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример автокик вкл" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2">
 <div><div class="syntax"><code>автокик выкл</code></div>
 <p>Приостановить исключения за отсутствие анкеты.</p><small>Варианты · автокик выключить · автокик отключить · отключить автокик · выключить автокик · автокик off</small></div>
 <div class="tags"><span>Клан-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример автокик выкл" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="3" data-new="0">
+<button class="copy" aria-label="Скопировать пример автокик выкл" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="3">
 <div><div class="syntax"><code>снять блок @ник</code></div>
 <p>Обнулить неудачные попытки входа и снять блокировку.</p><small>Варианты · разблок вход · сброс попыток</small></div>
 <div class="tags"><span>Клан-чат</span><b>Заместитель 3+</b></div>
-<button class="copy" aria-label="Скопировать пример снять блок @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="3" data-new="0">
+<button class="copy" aria-label="Скопировать пример снять блок @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="3">
 <div><div class="syntax"><code>закрыть чат</code></div>
 <p>Запретить отправку сообщений до открытия.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Заместитель 3+</b></div>
-<button class="copy" aria-label="Скопировать пример закрыть чат" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="3" data-new="0">
+<button class="copy" aria-label="Скопировать пример закрыть чат" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="3">
 <div><div class="syntax"><code>тихий режим 30м</code></div>
-<p>Закрыть чат на срок с автоматическим открытием.</p></div>
+<p>Закрыть чат на 30 минут. Когда время истечёт, бот вернёт прежние права.</p><div class="variants"><button class="variant" title="Скопировать вариант" aria-label="Скопировать вариант закрывать чат 30м"><code>закрывать чат 30м</code><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></div></div>
 <div class="tags"><span>Клан-чат</span><b>Заместитель 3+</b></div>
-<button class="copy" aria-label="Скопировать пример тихий режим 30м" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="3" data-new="0">
+<button class="copy" aria-label="Скопировать пример тихий режим 30м" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="3">
 <div><div class="syntax"><code>открыть чат</code></div>
 <p>Вернуть сохранённые права чата.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Заместитель 3+</b></div>
-<button class="copy" aria-label="Скопировать пример открыть чат" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="3" data-new="0">
+<button class="copy" aria-label="Скопировать пример открыть чат" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="3">
 <div><div class="syntax"><code>+правила Текст правил</code></div>
 <p>Заменить правила клан-чата.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Заместитель 3+</b></div>
 <button class="copy" aria-label="Скопировать пример +правила Текст правил" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article></div></section>
-<section id="g13"><h2><i>13</i>Ранги и неактивность <span>12</span></h2><div class="list"><article data-place="c" data-rank="3" data-new="0">
+<section id="g13"><h2><i>13</i>Ранги и неактивность <span>12</span></h2><div class="list"><article data-place="c" data-rank="3">
 <div><div class="syntax"><code>повысить @ник</code></div>
 <p>Повысить игрока на один ранг с учётом иерархии.</p><small>Варианты · +ранг</small></div>
 <div class="tags"><span>Клан-чат</span><b>Заместитель 3+</b></div>
-<button class="copy" aria-label="Скопировать пример повысить @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="3" data-new="0">
+<button class="copy" aria-label="Скопировать пример повысить @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="3">
 <div><div class="syntax"><code>понизить @ник</code></div>
 <p>Понизить ранг на одну ступень.</p><small>Варианты · -ранг</small></div>
 <div class="tags"><span>Клан-чат</span><b>Заместитель 3+</b></div>
-<button class="copy" aria-label="Скопировать пример понизить @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="3" data-new="0">
+<button class="copy" aria-label="Скопировать пример понизить @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="3">
 <div><div class="syntax"><code>ранг @ник 2</code></div>
 <p>Задать ранг 0–4 в рамках своих полномочий.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Заместитель 3+</b></div>
-<button class="copy" aria-label="Скопировать пример ранг @ник 2" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример ранг @ник 2" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2">
 <div><div class="syntax"><code>неактив</code></div>
 <p>Показать игроков без активности более суток.</p><small>Варианты · молчуны · кто не актив · кто неактив · кто неактивен</small></div>
 <div class="tags"><span>Клан-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример неактив" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример неактив" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2">
 <div><div class="syntax"><code>проверка неактива 7д</code></div>
-<p>Предварительный список неактивных новобранцев без исключения.</p><small>Варианты · неактив 7д</small></div>
+<p>Показать участников рангов 0 и 1, которые не проявляли активность от 7 дней. Никого не исключает.</p><small>Варианты · неактив 7д</small></div>
 <div class="tags"><span>Клан-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример проверка неактива 7д" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="4" data-new="0">
+<button class="copy" aria-label="Скопировать пример проверка неактива 7д" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="4">
 <div><div class="syntax"><code>кик неактив 7д</code></div>
-<p>Исключить неактивных новобранцев после подтверждения.</p></div>
+<p>Сначала бот покажет имена и дни без активности. Только лидер может подтвердить или отменить исключение в течение 5 минут. Для каждой группы до 30 человек нужны отдельные подтверждения. Бот снова проверит каждого и пропустит администрацию, игроков в отпуске и участников из списка защиты.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Только лидер</b></div>
-<button class="copy" aria-label="Скопировать пример кик неактив 7д" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="4" data-new="0">
+<button class="copy" aria-label="Скопировать пример кик неактив 7д" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="4">
 <div><div class="syntax"><code>кик молчунов 5</code></div>
 <p>Исключить новобранцев с числом сообщений не более указанного после подтверждения.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Только лидер</b></div>
-<button class="copy" aria-label="Скопировать пример кик молчунов 5" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="4" data-new="0">
+<button class="copy" aria-label="Скопировать пример кик молчунов 5" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="4">
 <div><div class="syntax"><code>чистка новичков 7д</code></div>
 <p>Подготовить исключение неактивных новичков с нулём сообщений. Требуется подтверждение.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Только лидер</b></div>
-<button class="copy" aria-label="Скопировать пример чистка новичков 7д" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="4" data-new="0">
+<button class="copy" aria-label="Скопировать пример чистка новичков 7д" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="4">
 <div><div class="syntax"><code>неприкос @ник</code></div>
 <p>Защитить игрока от автоматических мер за неактивность.</p><small>Варианты · неприкасаемость · броня</small></div>
 <div class="tags"><span>Клан-чат</span><b>Только лидер</b></div>
-<button class="copy" aria-label="Скопировать пример неприкос @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="4" data-new="0">
+<button class="copy" aria-label="Скопировать пример неприкос @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="4">
 <div><div class="syntax"><code>неприкос снять @ник</code></div>
 <p>Удалить защиту.</p><small>Варианты · неприкос убрать · неприкос удалить · неприкос минус</small></div>
 <div class="tags"><span>Клан-чат</span><b>Только лидер</b></div>
-<button class="copy" aria-label="Скопировать пример неприкос снять @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="4" data-new="0">
+<button class="copy" aria-label="Скопировать пример неприкос снять @ник" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="4">
 <div><div class="syntax"><code>неприкос список</code></div>
 <p>Показать защищённых участников.</p><small>Варианты · неприкос лист</small></div>
 <div class="tags"><span>Клан-чат</span><b>Только лидер</b></div>
-<button class="copy" aria-label="Скопировать пример неприкос список" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="4" data-new="0">
+<button class="copy" aria-label="Скопировать пример неприкос список" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="4">
 <div><div class="syntax"><code>сброс варнов всем</code></div>
 <p>Снять варны у всех и сбросить время последнего предупреждения за неактив.</p><small>Варианты · очистить варны всем · сбросить варны всем</small></div>
 <div class="tags"><span>Клан-чат</span><b>Только лидер</b></div>
 <button class="copy" aria-label="Скопировать пример сброс варнов всем" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article></div></section>
-<section id="g14"><h2><i>14</i>Организация событий <span>5</span></h2><div class="list"><article data-place="a" data-rank="2" data-new="0">
+<section id="g14"><h2><i>14</i>Организация событий <span>5</span></h2><div class="list"><article data-place="a" data-rank="2">
 <div><div class="syntax"><code>розыгрыш 180 UC | 2 | 24ч</code></div>
-<p>Создать розыгрыш в клане. Формат — приз, число победителей (1–50), срок. Без количества победитель один. Можно указать 20/12/2030 20:00 по времени сервера.</p><small>Варианты · создать розыгрыш · гв</small></div>
+<p>Создать розыгрыш в клане. Формат — приз, число победителей (1–50), срок. Без количества победитель один. Можно указать 20/12/2030 20:00 по московскому времени.</p><small>Варианты · создать розыгрыш · гв</small></div>
 <div class="tags"><span>Админ-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример розыгрыш 180 UC | 2 | 24ч" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример розыгрыш 180 UC | 2 | 24ч" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2">
 <div><div class="syntax"><code>дроп</code></div>
 <p>Сбросить награду 75 PX. Открывается через 30 секунд.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример дроп" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример дроп" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2">
 <div><div class="syntax"><code>опрос состава</code></div>
 <p>Открыть сбор на час для последующего деления на команды.</p></div>
 <div class="tags"><span>Клан-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример опрос состава" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример опрос состава" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2">
 <div><div class="syntax"><code>турнир создать TDM 1x1 16</code></div>
 <p>Открыть турнир до 32 игроков. Форматы 1x1, 2x2, 4x4. Для особого расписания начните название с «круг» или «группы».</p></div>
 <div class="tags"><span>Клан-чат</span><b>Админ 2+</b></div>
-<button class="copy" aria-label="Скопировать пример турнир создать TDM 1x1 16" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2" data-new="0">
+<button class="copy" aria-label="Скопировать пример турнир создать TDM 1x1 16" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="2">
 <div><div class="syntax"><code>победитель 1</code></div>
 <p>Присудить победу первой или второй команде текущей пары.</p><small>Варианты · победитель 2</small></div>
 <div class="tags"><span>Клан-чат</span><b>Админ 2+</b></div>
 <button class="copy" aria-label="Скопировать пример победитель 1" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article></div></section>
-<section id="g15"><h2><i>15</i>Настройки и права <span>12</span></h2><div class="list"><article data-place="a" data-rank="4" data-new="0">
+<section id="g15"><h2><i>15</i>Настройки и права <span>12</span></h2><div class="list"><article data-place="a" data-rank="4">
 <div><div class="syntax"><code>настройки</code></div>
 <p>Посмотреть текущие значения и диапазоны параметров.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Только лидер</b></div>
-<button class="copy" aria-label="Скопировать пример настройки" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="4" data-new="0">
+<button class="copy" aria-label="Скопировать пример настройки" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="4">
 <div><div class="syntax"><code>настроить флуд 10</code></div>
 <p>Изменить один параметр. Флуд 4–30, повтор 3–20, варны 2–10, xp 10–2000, возраст 8–99, места 1–5000.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Только лидер</b></div>
-<button class="copy" aria-label="Скопировать пример настроить флуд 10" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="4" data-new="0">
+<button class="copy" aria-label="Скопировать пример настроить флуд 10" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="4">
 <div><div class="syntax"><code>настроить анкета 24</code></div>
 <p>Время на анкету от 1 до 168 часов.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Только лидер</b></div>
-<button class="copy" aria-label="Скопировать пример настроить анкета 24" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="4" data-new="0">
+<button class="copy" aria-label="Скопировать пример настроить анкета 24" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="4">
 <div><div class="syntax"><code>настроить неактив 2</code></div>
 <p>Интервал неактивности от 1 до 90 дней.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Только лидер</b></div>
-<button class="copy" aria-label="Скопировать пример настроить неактив 2" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="4" data-new="0">
+<button class="copy" aria-label="Скопировать пример настроить неактив 2" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="4">
 <div><div class="syntax"><code>настроить автобан 1</code></div>
 <p>Включить автоматические меры за неактивность, на третьей отметке — бан. 0 отключает.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Только лидер</b></div>
-<button class="copy" aria-label="Скопировать пример настроить автобан 1" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="4" data-new="0">
+<button class="copy" aria-label="Скопировать пример настроить автобан 1" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="4">
 <div><div class="syntax"><code>настроить реклама 12</code></div>
 <p>Период каждой из двух рекламных рассылок, 0–168 часов. 0 выключает.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Только лидер</b></div>
-<button class="copy" aria-label="Скопировать пример настроить реклама 12" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="4" data-new="0">
+<button class="copy" aria-label="Скопировать пример настроить реклама 12" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="4">
 <div><div class="syntax"><code>настроить дроп 4</code></div>
 <p>Интервал автоматических дропов, 0–48 часов. 0 выключает.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Только лидер</b></div>
-<button class="copy" aria-label="Скопировать пример настроить дроп 4" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="4" data-new="0">
+<button class="copy" aria-label="Скопировать пример настроить дроп 4" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="a" data-rank="4">
 <div><div class="syntax"><code>настроить викторина 1</code></div>
 <p>Включить викторину в 19 часов по Москве. 0 выключает.</p></div>
 <div class="tags"><span>Админ-чат</span><b>Только лидер</b></div>
-<button class="copy" aria-label="Скопировать пример настроить викторина 1" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="4" data-new="0">
+<button class="copy" aria-label="Скопировать пример настроить викторина 1" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="4">
 <div><div class="syntax"><code>!ДК</code></div>
 <p>Справка по делегированию отдельных полномочий.</p><small>Варианты · !ДК помощь · !ДК help</small></div>
 <div class="tags"><span>Клан-чат</span><b>Только лидер</b></div>
-<button class="copy" aria-label="Скопировать пример !ДК" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="4" data-new="0">
+<button class="copy" aria-label="Скопировать пример !ДК" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="4">
 <div><div class="syntax"><code>!ДК разбан 2</code></div>
 <p>Разрешить команду с указанного ранга или конкретному игроку по @нику либо ответу.</p><small>Варианты · !ДК бан @ник</small></div>
 <div class="tags"><span>Клан-чат</span><b>Только лидер</b></div>
-<button class="copy" aria-label="Скопировать пример !ДК разбан 2" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="4" data-new="0">
+<button class="copy" aria-label="Скопировать пример !ДК разбан 2" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="4">
 <div><div class="syntax"><code>!ДК снять разбан 2</code></div>
 <p>Отозвать делегирование по рангу, @нику, ответу или ID. Без цели снимаются права на команду.</p><small>Варианты · !ДК отозвать · !ДК убрать · !ДК del · !ДК remove</small></div>
 <div class="tags"><span>Клан-чат</span><b>Только лидер</b></div>
-<button class="copy" aria-label="Скопировать пример !ДК снять разбан 2" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="4" data-new="0">
+<button class="copy" aria-label="Скопировать пример !ДК снять разбан 2" title="Скопировать пример"><svg aria-hidden="true" width="19" height="19"><use href="#copy"/></svg></button></article><article data-place="c" data-rank="4">
 <div><div class="syntax"><code>!ДК список</code></div>
 <p>Перечислить выданные права.</p><small>Варианты · !ДК лист · !ДК права</small></div>
 <div class="tags"><span>Клан-чат</span><b>Только лидер</b></div>
@@ -1033,14 +1040,14 @@ h1{font-size:clamp(30px,8.75vw,39px);margin:7px auto 9px}.sky{width:100%;height:
 <a id="up" href="#top" hidden aria-label="Наверх">↑</a><div id="toast" role="status"></div>
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
-const q=$('#q'),group=$('#group'),place=$('#place'),rank=$('#rank'),fresh=$('#fresh'),roles=all('[data-role]'),sections=all('section');
+const q=$('#q'),group=$('#group'),place=$('#place'),rank=$('#rank'),roles=all('[data-role]'),sections=all('section');
 const norm=s=>s.toLowerCase().replace(/ё/g,'е').trim();
 const cards=all('article').map(el=>({el,data:el.dataset,id:el.closest('section').id,text:norm(el.innerText+' '+el.closest('section').querySelector('h2').textContent)}));
 let role='all',timer;
 function render(){
  const terms=norm(q.value).split(/\s+/);let count=0;
  for(const {el,data:d,id,text} of cards){
- const show=terms.every(w=>text.includes(w))&&(!group.value||group.value===id)&&(!place.value||d.place.includes(place.value))&&(!rank.value||d.rank===rank.value)&&(role==='all'||(role==='member')===(d.rank==='0'))&&(fresh.ariaPressed!=='true'||d.new==='1');
+ const show=terms.every(w=>text.includes(w))&&(!group.value||group.value===id)&&(!place.value||d.place.includes(place.value))&&(!rank.value||d.rank===rank.value)&&(role==='all'||(role==='member')===(d.rank==='0'));
  el.hidden=!show;count+=Number(show)}
  sections.forEach(s=>{const n=s.querySelectorAll('article:not([hidden])').length;s.hidden=!n;s.querySelector('h2 span').textContent=n});
  roles.forEach(b=>b.ariaPressed=String(b.dataset.role===role));
@@ -1049,12 +1056,11 @@ function render(){
 }
 q.oninput=render;for(const sel of [group,place,rank])sel.onchange=()=>{if(sel===rank)role='all';render()};
 roles.forEach(b=>b.onclick=()=>{role=b.dataset.role;rank.value='';render()});
-fresh.onclick=()=>{fresh.ariaPressed=String(fresh.ariaPressed!=='true');render()};
-$('.reset').onclick=()=>{group.value=place.value=q.value=rank.value='';fresh.ariaPressed='false';role='all';render()};
+$('.reset').onclick=()=>{group.value=place.value=q.value=rank.value='';role='all';render()};
 function notice(s){clearTimeout(timer);$('#toast').textContent=s;timer=setTimeout(()=>$('#toast').textContent='',2200)}
 document.addEventListener('click',async ev=>{
-const b=ev.target.closest('.copy');if(!b)return;
-const code=b.closest('article').querySelector('code');
+const b=ev.target.closest('.copy,.variant');if(!b)return;
+const code=b.matches('.variant')?b.querySelector('code'):b.closest('article').querySelector('.syntax code');
 try{await navigator.clipboard.writeText(code.textContent);notice('Пример скопирован')}
 catch{const sel=getSelection(),range=document.createRange();range.selectNodeContents(code);sel.removeAllRanges();sel.addRange(range);
 let ok=false;try{ok=document.execCommand('copy')}catch{}notice(ok?'Пример скопирован':'Текст выделен. Выберите «Копировать».')}
